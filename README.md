@@ -46,3 +46,10 @@ When `max_middle` is greater than zero but the middle length is not divisible
 by the chosen step, the last middle line may not be kept. Only the first and
 last lines are guaranteed. If you need every distinct message type, this is not
 the tool for that.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
